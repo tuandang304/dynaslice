@@ -1,0 +1,49 @@
+{
+  "experiment_name": "gen_grinqh_qwen25_1p5b",
+  "eval_split": "test",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "group_size": 128,
+  "n_calib": 64,
+  "seq_len": 512,
+  "eval_seq_len": 2048,
+  "n_c4_seqs": 64,
+  "max_zs_per_task": 500,
+  "max_mmlu_per_subj": 100,
+  "target_bits": 2.5,
+  "target_bits_list": [
+    2.5
+  ],
+  "models": [
+    "Qwen/Qwen2.5-1.5B"
+  ],
+  "headline_models": [
+    "Qwen/Qwen2.5-1.5B"
+  ],
+  "methods": [
+    "grinqh6_matched",
+    "grinqh6"
+  ],
+  "primary_method": "grinqh6_matched",
+  "extra_method_runs": [],
+  "gen_methods": [
+    "grinqh6_matched",
+    "grinqh6"
+  ],
+  "gen_bits": [
+    2.5
+  ],
+  "gen_data_seed": 0,
+  "n_gsm8k": 300,
+  "n_humaneval": 164,
+  "n_fewshot_gsm8k": 5,
+  "max_new_tokens_gsm8k": 256,
+  "max_new_tokens_humaneval": 256,
+  "gen_batch_size": 24,
+  "save_checkpoints": true,
+  "seed0_only_methods": [],
+  "skip_mc": true
+}

@@ -1,0 +1,53 @@
+{
+  "experiment_name": "heldout_llama32_1b",
+  "eval_split": "test",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "group_size": 128,
+  "n_calib": 64,
+  "seq_len": 512,
+  "eval_seq_len": 2048,
+  "n_c4_seqs": 64,
+  "max_zs_per_task": 500,
+  "max_mmlu_per_subj": 100,
+  "target_bits": 2.5,
+  "target_bits_list": [
+    2.5
+  ],
+  "models": [
+    "unsloth/Llama-3.2-1B"
+  ],
+  "headline_models": [
+    "unsloth/Llama-3.2-1B"
+  ],
+  "methods": [
+    "fp16",
+    "w4_gptq_drq",
+    "gptq_drq_w3",
+    "teal_gptq_w4",
+    "spax_mobislice",
+    "custom_composite",
+    "dynaslice_v2_222_uni",
+    "dynaslice_v2_222_lagr",
+    "dynaslice_v2_012346_lagr"
+  ],
+  "seed0_only_methods": [
+    "fp16",
+    "w4_gptq_drq",
+    "gptq_drq_w3",
+    "dynaslice_v2_222_uni"
+  ],
+  "extra_method_runs": [
+    {
+      "method": "dynaslice_v2_222_lagr",
+      "target_bits": 2.25,
+      "seeds": [
+        0
+      ]
+    }
+  ],
+  "primary_method": "dynaslice_v2_222_lagr"
+}

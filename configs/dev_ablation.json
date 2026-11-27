@@ -1,0 +1,55 @@
+{
+  "experiment_name": "dev_ablation",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "group_size": 128,
+  "n_calib": 64,
+  "seq_len": 512,
+  "n_val_seqs": 40,
+  "max_zs_per_task": 450,
+  "mmlu_subjects": [
+    "high_school_mathematics",
+    "high_school_physics",
+    "college_mathematics",
+    "high_school_computer_science",
+    "college_physics",
+    "college_computer_science",
+    "conceptual_physics",
+    "elementary_mathematics",
+    "abstract_algebra",
+    "electrical_engineering"
+  ],
+  "target_bits": 2.5,
+  "target_bits_list": [
+    2.5
+  ],
+  "models": [
+    "unsloth/Llama-3.2-1B",
+    "Qwen/Qwen2.5-1.5B"
+  ],
+  "headline_models": [
+    "unsloth/Llama-3.2-1B",
+    "Qwen/Qwen2.5-1.5B"
+  ],
+  "methods": [
+    "fp16",
+    "teal_gptq_w4",
+    "spax_mobislice",
+    "dynaslice_v2_22_4b_noeq_norefit",
+    "dynaslice_v2_222_uni_noeq_norefit",
+    "dynaslice_v2_222_uni_norefit",
+    "dynaslice_v2_222_uni",
+    "dynaslice_v2_222_lagr",
+    "dynaslice_v2_012346_lagr"
+  ],
+  "seed0_only_methods": [
+    "dynaslice_v2_22_4b_noeq_norefit",
+    "dynaslice_v2_222_uni_noeq_norefit",
+    "dynaslice_v2_222_uni_norefit",
+    "dynaslice_v2_222_uni"
+  ],
+  "primary_method": "dynaslice_v2_222_lagr"
+}

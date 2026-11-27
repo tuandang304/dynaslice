@@ -1,0 +1,33 @@
+{
+  "eval_split": "test",
+  "group_size": 128,
+  "n_calib": 64,
+  "seq_len": 512,
+  "eval_seq_len": 2048,
+  "n_c4_seqs": 64,
+  "max_zs_per_task": 500,
+  "max_mmlu_per_subj": 100,
+  "target_bits": 2.5,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "models": [
+    "unsloth/Meta-Llama-3.1-8B"
+  ],
+  "target_bits_list": [
+    2.5
+  ],
+  "methods": [
+    "fp16",
+    "teal_gptq_w4",
+    "dynaslice_v2_222_lagr"
+  ],
+  "extra_method_runs": [],
+  "primary_method": "dynaslice_v2_222_lagr",
+  "experiment_name": "heldout_llama31_8b",
+  "headline_models": [
+    "unsloth/Meta-Llama-3.1-8B"
+  ]
+}

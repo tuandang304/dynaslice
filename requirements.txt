@@ -1,0 +1,10 @@
+torch==2.11.0
+transformers==5.20.2
+datasets==4.8.5
+accelerate
+sentencepiece
+numpy
+scipy
+# Any-Precision LLM baselines only (installed automatically on first use if missing)
+numba
+flash1dkmeans>=0.2.6

@@ -1,0 +1,58 @@
+{
+  "experiment_name": "gen_llama32_3b",
+  "eval_split": "test",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "group_size": 128,
+  "n_calib": 64,
+  "seq_len": 512,
+  "n_gsm8k": 300,
+  "n_humaneval": 164,
+  "n_fewshot_gsm8k": 5,
+  "max_new_tokens_gsm8k": 256,
+  "max_new_tokens_humaneval": 256,
+  "gen_batch_size": 24,
+  "target_bits": 2.5,
+  "target_bits_list": [
+    2.5
+  ],
+  "models": [
+    "unsloth/Llama-3.2-3B"
+  ],
+  "headline_models": [
+    "unsloth/Llama-3.2-3B"
+  ],
+  "methods": [
+    "fp16",
+    "teal_gptq_w4",
+    "spax_mobislice",
+    "dynaslice_v2_222_lagr"
+  ],
+  "extra_method_runs": [
+    {
+      "method": "dynaslice_v2_222_lagr",
+      "target_bits": 2.0,
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "primary_method": "dynaslice_v2_222_lagr",
+  "gen_methods": [
+    "fp16",
+    "teal_gptq_w4",
+    "spax_mobislice",
+    "dynaslice_v2_222_lagr"
+  ],
+  "skip_mc": true,
+  "gen_bits": [
+    2.5,
+    2.0
+  ],
+  "gen_data_seed": 0
+}
