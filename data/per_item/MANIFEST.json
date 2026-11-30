@@ -1,13 +1,13 @@
 {
   "heldout_llama32_1b.jsonl.gz": {
-    "sha256": "1a7d21453c5f1c2326cbf3149438b5d20c42ac8f70ec4dfbbcac0abc5bb3dea5",
+    "sha256": "8a46f33b12ef00a8c3368f4171fe1d94aa780b36c8a508c7d463b140ac4de646",
     "rows": 61,
-    "bytes": 33980
+    "bytes": 33983
   },
   "heldout_qwen25_1p5b.jsonl.gz": {
-    "sha256": "3a768687fec6a0223ba49604d91e602ca1045a3c5bdc8aa7785c4b333736c809",
+    "sha256": "20ac77828655e2de74fead0dda80e735dbd626cf88119407c5ae6f4143531860",
     "rows": 76,
-    "bytes": 42327
+    "bytes": 42588
   },
   "heldout_3b_8b.jsonl.gz": {
     "sha256": "921a727da9a766417ecae392bd07ef3dcc4d6da31bddc57d0ba051a7d7e479f4",
@@ -20,9 +20,9 @@
     "bytes": 40504
   },
   "generation.jsonl.gz": {
-    "sha256": "2f10f262bead5494e96f7e89ad84cd419473c87eb35bb5551b22c0d7eb09b12a",
+    "sha256": "24efa7de4c8a8a5517bab13dcf89861a6298b627153dc753f76ab6e440238154",
     "rows": 70,
-    "bytes": 9743
+    "bytes": 9737
   },
   "llamacpp.jsonl.gz": {
     "sha256": "b7d4f20360a0828dc0546be2a22af39dbae8f4df8f18ff5b6b86a62c7158a17e",
