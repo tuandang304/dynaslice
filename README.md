@@ -1,6 +1,6 @@
 # DynaSlice
 
-Code for **DynaSlice: Single-Checkpoint Dynamic Bit-Slicing for Bandwidth-Limited Edge LLM Decode**.
+Code for **DynaSlice: Training-Free Dynamic Bit-Slicing for Memory-Bound Large Language Model Decoding on Edge Devices**.
 
 DynaSlice is a training-free post-training quantization method for batch-1 decoding. Each linear layer is
 stored as three 2-bit planes with a tree-structured non-uniform codebook. For every token and input channel,
@@ -129,8 +129,8 @@ MIT, see `LICENSE`.
 
 ```bibtex
 @article{dynaslice,
-  title  = {DynaSlice: Single-Checkpoint Dynamic Bit-Slicing for Bandwidth-Limited Edge LLM Decode},
-  author = {Dang, Thanh Tuan and Mai, Xuan Duc and Phan, Minh Nhat Truong and Le, Phu-Nguyen},
+  title  = {DynaSlice: Training-Free Dynamic Bit-Slicing for Memory-Bound Large Language Model Decoding on Edge Devices},
+  author = {Dang, Thanh Tuan and Pham, Thanh Tri and Le, Phu-Nguyen},
   year   = {2026}
 }
 ```
