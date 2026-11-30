@@ -16,6 +16,7 @@ our re-implementations of the baselines, and the batch-1 CUDA decode engine used
 ```
 run_experiment.py        quantize + evaluate every (model, seed, method, bit budget) listed in a config
 configs/                 one config per experiment in the paper (see table below)
+data/per_item/           per-item evaluation outcomes (.jsonl.gz) for reproducing the paper's paired statistical tests
 mapq/dynaslice6.py       DynaSlice: codebook, equalization, depth thresholds, multi-slice GPTQ, LUT refit, allocator
 mapq/solvers.py          GPTQ / Cholesky solvers shared by DynaSlice and the baselines
 mapq/bitplane_kernel.py  reference bit-plane GEMV used by the self-checks
