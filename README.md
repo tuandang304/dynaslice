@@ -1,15 +1,16 @@
 # DynaSlice
 
-Code for **DynaSlice: Training-Free Dynamic Bit-Slicing for Memory-Bound Large Language Model Decoding on Edge Devices**.
+Code for **DynaSlice: Rate–Distortion-Fitted Dynamic Bit-Slicing for Large Language Model Decoding at Low Read Budgets** (T. T. Dang, T. T. Pham, P.-N. Le; manuscript prepared for *Computers, Materials & Continua*).
 
 DynaSlice is a training-free post-training quantization method for batch-1 decoding. Each linear layer is
 stored as three 2-bit planes with a tree-structured non-uniform codebook. For every token and input channel,
 the decoder reads 0, 2, 4 or 6 bits of the weight column, chosen from the activation magnitude with
-rate–distortion thresholds. The 6-bit tier is reserved for the 25% most salient input channels. A cross-layer
+rate–distortion thresholds. The 6-bit tier is reserved for the 25% of input channels with the highest calibration importance. A cross-layer
 Lagrangian allocator sets the average read budget (2.0–2.5 bits/weight in the paper).
 
 This repository contains the quantizer, the evaluation harness used for every accuracy number in the paper,
-our re-implementations of the baselines, and the batch-1 CUDA decode engine used for the Jetson Orin Nano measurements.
+our re-implementations of the baselines, and a batch-1 CUDA decode engine for the Jetson Orin Nano. The manuscript reports accuracy against
+metered read bits; the Jetson engine and some configs below cover additional experiments that are not part of the manuscript.
 
 ## Layout
 
@@ -76,19 +77,20 @@ Method names used in the configs:
 
 ## Configs and paper experiments
 
-| Config | Paper |
+| Config | Experiment |
 |---|---|
 | `heldout_llama32_1b`, `heldout_qwen25_1p5b` | held-out perplexity / KL and accuracy tables (DynaSlice, TEAL, SpAx-style, W4/W3 baselines) |
-| `heldout_wina` | WINA rows |
+| `heldout_wina` | WINA variants (the manuscript tables show WINA-gate) |
 | `heldout_w4_baselines` | GPTQ-W4 and AWQ-W4 rows |
 | `heldout_spax_rd_eq` | SpAx-style control with our allocator and equalization |
 | `heldout_grinqh`, `heldout_grinqh_anyprec` | GRINQH comparison (uniform and nested codebooks) |
-| `heldout_anyprec_pilot` | Any-Precision LLM pilot |
+| `heldout_anyprec_pilot` | Any-Precision LLM pilot (not in the manuscript) |
 | `heldout_3b`, `heldout_llama31_8b` | held-out results on larger models |
-| `heldout_lm_head` | quantized LM head |
-| `heldout_switching` | single-checkpoint operating-point switching |
+| `heldout_lm_head` | quantized LM head (not in the manuscript) |
+| `heldout_switching` | single-checkpoint operating-point switching (not in the manuscript) |
 | `gen_*` | open-ended generation (GSM8K, HumanEval) |
-| `dev_ablation`, `dev_pareto`, `dev_scaling` | component ablation, operating points and model scaling on the development splits |
+| `dev_ablation` | component ablation on the development splits |
+| `dev_pareto`, `dev_scaling` | operating points and model scaling on the development splits (used to freeze the method) |
 
 All held-out and generation configs use calibration seeds 0, 1, 2. Each seed draws 64 × 512 WikiText-2
 training tokens; every method's per-layer quantizer sees the same 4,096 of them. Generation uses the same 300 GSM8K test items for every seed (`gen_data_seed`).
@@ -113,6 +115,8 @@ time and is not redistributed here.
 
 ## Jetson end-to-end decode
 
+These measurements are not part of the manuscript.
+
 `jetson/e2e.py run --config <config.json>` runs on an NVIDIA Jetson Orin Nano (8 GB, `jetson_clocks` locked).
 For each (model, method, seed) it quantizes the model with the same frozen `mapq` code (block streaming from a
 disk-backed FP16 store, so the solver fits in 8 GB; set `PYTORCH_NO_CUDA_MEMORY_CACHING=1` for DynaSlice), or
@@ -130,7 +134,7 @@ MIT, see `LICENSE`.
 
 ```bibtex
 @article{dynaslice,
-  title  = {DynaSlice: Training-Free Dynamic Bit-Slicing for Memory-Bound Large Language Model Decoding on Edge Devices},
+  title  = {DynaSlice: Rate--Distortion-Fitted Dynamic Bit-Slicing for Large Language Model Decoding at Low Read Budgets},
   author = {Dang, Thanh Tuan and Pham, Thanh Tri and Le, Phu-Nguyen},
   year   = {2026}
 }
